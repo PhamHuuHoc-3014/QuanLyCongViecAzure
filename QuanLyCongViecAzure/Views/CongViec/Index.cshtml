@@ -1,0 +1,119 @@
+﻿@model List<QuanLyCongViecAzure.Models.CongViec>
+@{
+    ViewData["Title"] = "Ứng dụng Quản lý Công việc";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4 fw-bold text-primary">
+        📝 Quản lý công việc cá nhân
+    </h1>
+
+    <div class="card shadow-lg border-0 rounded-4 mb-4">
+        <div class="card-body">
+            <form method="post" asp-action="Them" class="d-flex">
+                <input type="text" name="ten" class="form-control me-2 rounded-pill p-3"
+                       placeholder="✏️ Nhập công việc mới..."
+                       required
+                       oninvalid="this.setCustomValidity('Vui lòng nhập công việc trước khi thêm')"
+                       oninput="this.setCustomValidity('')" />
+                <button type="submit" class="btn btn-gradient px-4 rounded-pill fw-semibold">
+                    ➕ Thêm
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered text-center align-middle mb-0">
+                <thead class="table-header">
+                    <tr>
+                        <th style="width:10%">STT</th>
+                        <th style="width:40%">Tên công việc</th>
+                        <th style="width:25%">Trạng thái</th>
+                        <th style="width:25%">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="4" class="text-muted py-4">📭 Chưa có công việc nào</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        var stt = 1;
+                        foreach (var cv in Model)
+                        {
+                            <tr class="table-row-hover">
+                                <td>@stt</td>
+                                <td class="text-start">@cv.Ten</td>
+                                <td>
+                                    @if (cv.DaHoanThanh)
+                                    {
+                                        <span class="badge rounded-pill bg-success p-2 px-3">
+                                            ✅ Hoàn thành
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-danger p-2 px-3">
+                                            ⏳ Chưa xong
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="DoiTrangThai" asp-route-id="@cv.Id"
+                                       class="btn btn-sm btn-warning rounded-pill me-2">
+                                        🔄 Đổi
+                                    </a>
+                                    <a asp-action="Xoa" asp-route-id="@cv.Id"
+                                       class="btn btn-sm btn-danger rounded-pill">
+                                        🗑️ Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            stt++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f4f8fb;
+    }
+
+    /* Nút gradient */
+    .btn-gradient {
+        background: linear-gradient(90deg, #007bff, #00c6ff);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #0062cc, #0099cc);
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+
+    /* Header bảng */
+    .table-header {
+        background: linear-gradient(90deg, #007bff, #00c6ff);
+        color: #fff !important;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    /* Hover hàng bảng */
+    .table-row-hover:hover {
+        background-color: #eef6ff !important;
+        transition: background 0.3s ease;
+    }
+</style>
